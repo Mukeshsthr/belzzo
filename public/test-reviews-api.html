@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Reviews API</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .result { background: #f5f5f5; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .error { background: #ffebee; color: #c62828; }
+        .success { background: #e8f5e9; color: #2e7d32; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Test Reviews API</h1>
+    
+    <button onclick="testAPI()">Test API Call</button>
+    <button onclick="clearResults()">Clear Results</button>
+    
+    <div id="results"></div>
+    
+    <script>
+        function testAPI() {
+            $('#results').append('<div class="result">Making API call...</div>');
+            
+            $.ajax({
+                url: '/admin/reviews/list',
+                type: 'GET',
+                data: {
+                    status: '',
+                    search: '',
+                    page: 1,
+                    per_page: 25
+                },
+                success: function(response) {
+                    console.log('Success:', response);
+                    $('#results').append('<div class="result success"><h3>Success!</h3><pre>' + JSON.stringify(response, null, 2) + '</pre></div>');
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error:', xhr, status, error);
+                    $('#results').append('<div class="result error"><h3>Error!</h3><p>Status: ' + xhr.status + '</p><p>Status Text: ' + xhr.statusText + '</p><pre>' + xhr.responseText + '</pre></div>');
+                }
+            });
+        }
+        
+        function clearResults() {
+            $('#results').html('');
+        }
+    </script>
+</body>
+</html>
